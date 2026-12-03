@@ -5,7 +5,7 @@ with built-in circuit breakers, progress monitoring, and self-tuning capabilitie
 
 # Requirements
 
-Go 1.25 or later.
+Go 1.26.11 or later. Local development and CI use Go 1.26.11.
 
 # Channel contracts
 

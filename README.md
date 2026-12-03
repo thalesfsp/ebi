@@ -133,7 +133,7 @@ go get github.com/thalesfsp/ebi
 
 If you're upgrading from an older release, check these before you deploy:
 
-- **Go 1.25+ is required** (raised in v0.3.0 by the `customerror/v2` dependency). Builds on older toolchains will fail.
+- **Go 1.26.11+ is required** for current dependencies and standard-library security fixes. Local development and CI use Go 1.26.11, pinned in `mise.toml` and `.tool-versions`. Builds on older toolchains will fail.
 - **`BulkCreate` now returns an error in cases that used to return `nil`**: documents that fail to marshal, flush-level failures (e.g. an HTTP 200 with an undecodable body), and responses that acknowledge fewer documents than were sent are all now surfaced. This is the headline benefit of the upgrade — silent data loss that previously returned success is now visible as an error.
 - **`BatchSize` now drives flush cadence when `FlushBytes` is unset** (it was inert before v0.2.0). If you already set `BatchSize` and never set `FlushBytes`, your flush cadence may change on upgrade. Set `WithFlushBytes(...)` explicitly to pin the previous ~5MB-target behavior.
 - **Error messages carry an `ERR_...: ` code prefix** (from `customerror/v2`, v0.3.0+). Replace any exact/full-string error matching with substring or error-code checks.

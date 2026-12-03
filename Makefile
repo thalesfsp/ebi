@@ -8,9 +8,9 @@ BIN_DIR := bin
 BIN_PATH := $(BIN_DIR)/$(BIN_NAME)
 
 HAS_GODOC := $(shell command -v godoc;)
-HAS_GOLANGCI := $(shell command -v golangci-lint;)
 
-GOLANGCI_VERSION := v1.61.0
+GOLANGCI_VERSION := v2.12.2
+CI_TARGETS := verify build vet lint test coverage
 
 default: ci
 
@@ -19,12 +19,19 @@ default: ci
 ###
 
 build:
-	@go build -o $(BIN_PATH) && echo "Build OK"
+	go build ./...
 
 build-dev:
 	@go build -gcflags="all=-N -l" -o $(BIN_PATH) && echo "Build OK"
 
-ci: build lint
+ci: $(CI_TARGETS)
+
+verify:
+	go mod verify
+	go mod tidy -diff
+
+vet:
+	go vet ./...
 
 doc:
 ifndef HAS_GODOC
@@ -35,19 +42,12 @@ endif
 	@godoc -http :6060
 
 lint:
-ifndef HAS_GOLANGCI
-	@echo "Could not find golangci-list, installing it"
-	@go install github.com/golangci/golangci-lint/cmd/golangci-lint@$(GOLANGCI_VERSION)
-endif
-	@golangci-lint run -v -c .golangci.yml && echo "Lint OK"
+	go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_VERSION) run -c .golangci.yml --timeout 10m ./...
 
 test:
-	@VENDOR_ENVIRONMENT="testing" go test -timeout 30s -short -v -race -cover \
-	-coverprofile=coverage.out ./... && echo "Test OK"
+	VENDOR_ENVIRONMENT=testing go test -timeout 2m -v -race -cover -coverprofile=coverage.out ./...
 
-.PHONY: build \
-	build-dev \
-	ci \
-	doc \
-	lint \
-	test
+coverage: test
+	go tool cover -func=coverage.out
+
+.PHONY: default ci build-dev doc $(CI_TARGETS)

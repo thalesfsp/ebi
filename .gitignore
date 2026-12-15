@@ -44,3 +44,6 @@ html
 
 # Terraform
 resources/terraform/.terraform/
+
+# Graphify
+graphify-out/

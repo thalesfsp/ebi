@@ -219,6 +219,14 @@ func updateIndexMetrics[T any](
 	ebi *EBI[T],
 	metrics *Metrics,
 ) error {
+	if ctx != nil {
+		if err := ctx.Err(); err != nil {
+			return ErrorCatalog.
+				MustGet(ErrContextCancelled).
+				NewFailedToError(customerror.WithError(err))
+		}
+	}
+
 	//////
 	// Nodes stats.
 	//////
@@ -280,6 +288,20 @@ func HandleChannel[T any](
 	cbFunc func(t T) error,
 ) {
 	for {
+		// Prioritize cancellation/done signals over buffered work items so a
+		// pre-canceled ctx or closed doneCh exits deterministically.
+		if ctx != nil {
+			if ctx.Err() != nil {
+				return
+			}
+		}
+
+		select {
+		case <-doneCh:
+			return
+		default:
+		}
+
 		select {
 		case t, ok := <-workCh:
 			if !ok {

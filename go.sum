@@ -61,8 +61,8 @@ github.com/thalesfsp/configurer v1.7.1 h1:3ThhwfQe4ptsGZEwUquP4zNr5LWdNusUlxGUHv
 github.com/thalesfsp/configurer v1.7.1/go.mod h1:Kau3v9/Ygu5eYWeluPIJnCuqcO2nyina7v86K0jDnQA=
 github.com/thalesfsp/customerror v1.2.9 h1:t6+56Z7MmjAJlo0q7IqDm5qM/eZ+qNrQQkT9TzXmi30=
 github.com/thalesfsp/customerror v1.2.9/go.mod h1:oKrHZbLQMLAMqpSuUNZPK9vejjKGsYIU+w7Knk4N/ME=
-github.com/thalesfsp/customerror/v2 v2.2.0 h1:RwCvAAU+XjklkmGXGE/zqOX97pA786SwAydKQrow5zE=
-github.com/thalesfsp/customerror/v2 v2.2.0/go.mod h1:JdeIPBFX0Cm39uNDhSNNmb3Vtkt9WbwaYt01QqZ/3zk=
+github.com/thalesfsp/customerror/v2 v2.3.0 h1:YYzWV++/HoV8hz2hGbGk5fO70YYHFJrZGD+bkMB42xo=
+github.com/thalesfsp/customerror/v2 v2.3.0/go.mod h1:XNNK2v2DwQU8KlxoT9fC64Wc0+MEDzKNEIMzJHgkB5A=
 github.com/thalesfsp/ho v0.0.2 h1:W/fNQtLS4/cwRrztgTB+yCE5Ohinyni6mD9+l9ThNBU=
 github.com/thalesfsp/ho v0.0.2/go.mod h1:ESI0cb2Le26FIGyl44gVdxRQt4Y3ZlVFVsW9lfWIVWI=
 github.com/thalesfsp/sypl/v2 v2.1.0 h1:5F+94hF393X7ErQT+Y6BZiR6S+r6U7KRNP5v7PfXE0k=

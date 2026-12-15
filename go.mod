@@ -6,7 +6,7 @@ require (
 	github.com/elastic/go-elasticsearch/v8 v8.19.7
 	github.com/stretchr/testify v1.12.1
 	github.com/thalesfsp/configurer v1.7.1
-	github.com/thalesfsp/customerror/v2 v2.2.0
+	github.com/thalesfsp/customerror/v2 v2.3.0
 	github.com/thalesfsp/ho v0.0.2
 	github.com/thalesfsp/sypl/v2 v2.1.0
 )

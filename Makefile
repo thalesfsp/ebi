@@ -44,10 +44,13 @@ endif
 lint:
 	go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_VERSION) run -c .golangci.yml --timeout 10m ./...
 
+graphify:
+	@graphify extract . --code-only && graphify cluster-only . --no-label && echo "Graphify OK"
+
 test:
 	VENDOR_ENVIRONMENT=testing go test -timeout 2m -v -race -cover -coverprofile=coverage.out ./...
 
 coverage: test
 	go tool cover -func=coverage.out
 
-.PHONY: default ci build-dev doc $(CI_TARGETS)
+.PHONY: default ci build-dev doc graphify $(CI_TARGETS)

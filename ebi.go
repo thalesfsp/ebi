@@ -16,6 +16,7 @@ import (
 	"github.com/thalesfsp/ho"
 	"github.com/thalesfsp/sypl/v2"
 	"github.com/thalesfsp/sypl/v2/level"
+	"github.com/thalesfsp/sypl/v2/processor"
 )
 
 //////
@@ -66,6 +67,14 @@ type EBI[T any] struct {
 // This operation forces a refresh to make recently indexed documents searchable
 // and helps manage memory usage during bulk indexing operations.
 func (ebi *EBI[T]) refreshIndex(ctx context.Context, indexName string) error {
+	if ctx != nil {
+		if err := ctx.Err(); err != nil {
+			return ErrorCatalog.
+				MustGet(ErrContextCancelled).
+				NewFailedToError(customerror.WithError(err))
+		}
+	}
+
 	res, err := ebi.client.Indices.Refresh(
 		ebi.client.Indices.Refresh.WithContext(ctx),
 		ebi.client.Indices.Refresh.WithIndex(indexName),
@@ -113,6 +122,14 @@ func (ebi *EBI[T]) refreshIndex(ctx context.Context, indexName string) error {
 //
 // NOTE: Common metrics: "jvm", "breaker", "indexing_pressure", "indices".
 func (ebi *EBI[T]) retrieveNodeStats(ctx context.Context, metrics ...string) (*NodesStats, error) {
+	if ctx != nil {
+		if err := ctx.Err(); err != nil {
+			return nil, ErrorCatalog.
+				MustGet(ErrContextCancelled).
+				NewFailedToError(customerror.WithError(err))
+		}
+	}
+
 	//////
 	// Nodes stats.
 	//////
@@ -157,6 +174,14 @@ func (ebi *EBI[T]) retrieveNodeStats(ctx context.Context, metrics ...string) (*N
 // Data nodes are responsible for holding data and performing data-related operations.
 // This count is used to calculate the optimal number of workers for bulk indexing.
 func (ebi *EBI[T]) discoverWorkerNodes(ctx context.Context) (int, error) {
+	if ctx != nil {
+		if err := ctx.Err(); err != nil {
+			return 0, ErrorCatalog.
+				MustGet(ErrContextCancelled).
+				NewFailedToError(customerror.WithError(err))
+		}
+	}
+
 	ns, err := ebi.retrieveNodeStats(ctx)
 	if err != nil {
 		return 0, ErrorCatalog.
@@ -297,6 +322,14 @@ func (ebi *EBI[T]) BulkCreate(
 		return ErrorCatalog.
 			MustGet(ErrSampleDocRequired).
 			NewRequiredError()
+	}
+
+	if ctx != nil {
+		if err := ctx.Err(); err != nil {
+			return ErrorCatalog.
+				MustGet(ErrContextCancelled).
+				NewFailedToError(customerror.WithError(err))
+		}
 	}
 
 	//////
@@ -950,6 +983,14 @@ func (ebi *EBI[T]) HyperparameterOptimization(
 			NewInvalidError(customerror.WithField("options", "must not be nil"))
 	}
 
+	if ctx != nil {
+		if err := ctx.Err(); err != nil {
+			return nil, ErrorCatalog.
+				MustGet(ErrContextCancelled).
+				NewFailedToError(customerror.WithError(err))
+		}
+	}
+
 	// The benchmark maps params[0] and params[1] to batch size and worker count,
 	// so any other number of ranges cannot describe a usable trial.
 	if len(parameterRange) != 2 {
@@ -984,6 +1025,16 @@ func (ebi *EBI[T]) HyperparameterOptimization(
 
 	// Benchmark function that tests different parameter combinations.
 	benchmarkFunc := func(params ...int) error {
+		if ctx != nil {
+			if err := ctx.Err(); err != nil {
+				lastFailure = ErrorCatalog.
+					MustGet(ErrContextCancelled).
+					NewFailedToError(customerror.WithError(err))
+
+				return lastFailure
+			}
+		}
+
 		// Parameters to be optimized.
 		optsCopy.BatchSize = params[0]
 		optsCopy.NumWorkers = NumWorkersManual(params[1])
@@ -1047,6 +1098,14 @@ func New[T any](
 	ctx context.Context,
 	esConfig elasticsearch.Config,
 ) (*EBI[T], error) {
+	if ctx != nil {
+		if err := ctx.Err(); err != nil {
+			return nil, ErrorCatalog.
+				MustGet(ErrContextCancelled).
+				NewFailedToError(customerror.WithError(err))
+		}
+	}
+
 	// Create the client.
 	client, err := elasticsearch.NewClient(esConfig)
 	if err != nil {
@@ -1074,10 +1133,15 @@ func New[T any](
 			NewFailedToError(customerror.WithField("response", res.String()))
 	}
 
+	logger := sypl.NewDefault(Type, level.None).SetFastGate(true)
+	for _, o := range logger.GetOutputs() {
+		o.AddProcessors(processor.Redact())
+	}
+
 	return &EBI[T]{
 		client: client,
 
 		// Default level prints nothing.
-		logger: sypl.NewDefault(Type, level.None),
+		logger: logger,
 	}, nil
 }

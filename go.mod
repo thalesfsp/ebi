@@ -5,7 +5,7 @@ go 1.26.11
 require (
 	github.com/elastic/go-elasticsearch/v8 v8.19.7
 	github.com/stretchr/testify v1.12.1
-	github.com/thalesfsp/configurer v1.7.1
+	github.com/thalesfsp/configurer v1.8.0
 	github.com/thalesfsp/customerror/v2 v2.3.0
 	github.com/thalesfsp/ho v0.0.2
 	github.com/thalesfsp/sypl/v2 v2.1.0
@@ -25,14 +25,12 @@ require (
 	github.com/go-playground/universal-translator v0.18.2 // indirect
 	github.com/go-playground/validator/v10 v10.30.6 // indirect
 	github.com/google/uuid v1.6.0 // indirect
-	github.com/kr/text v0.2.0 // indirect
 	github.com/leodido/go-urn v1.5.0 // indirect
 	github.com/mattn/go-colorable v0.1.16 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/pelletier/go-toml v1.9.5 // indirect
 	github.com/rogpeppe/go-internal v1.16.0 // indirect
-	github.com/thalesfsp/customerror v1.2.9 // indirect
-	github.com/thalesfsp/validation v0.0.3 // indirect
+	github.com/thalesfsp/validation v0.1.0 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
 	go.opentelemetry.io/otel v1.47.0 // indirect
 	go.opentelemetry.io/otel/log v1.47.0 // indirect
